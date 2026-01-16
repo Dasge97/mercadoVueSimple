@@ -1,0 +1,238 @@
+get http://localhost:3000/api/usuarios
+
+####
+get http://localhost:3000/api/health
+
+####
+get http://localhost:3000/api/health/db
+
+####
+post http://localhost:3000/api/usuarios
+Content-Type: application/json
+
+{
+    "nombre":"joel",
+    "nickname":"_joelortizz",
+    "email":"joel@gmail.com",
+    "contrasena":"root",
+    "tipo":""
+}
+
+####
+post http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+    "email":"delpasoo2016@gmail.com",
+    "contrasena":"contrasenya"
+}
+
+####
+# Sesion actual (endpoint objetivo del PDF)
+get http://localhost:3000/api/auth/me
+
+####
+# Guarda las coordenadas del usuario autenticado
+# Nota: el cliente REST debe conservar cookies entre requests.
+patch http://localhost:3000/api/map/me
+Content-Type: application/json
+
+{
+    "lat": 39.4699,
+    "lng": -0.3763
+}
+
+####
+# Crea un punto de entrega (requiere cookie de login)
+post http://localhost:3000/api/puntos-entrega
+Content-Type: application/json
+
+{
+  "lat": 39.4699,
+  "lng": -0.3763,
+  "descripcion": "Punto de entrega 1"
+}
+
+####
+# Lista mis puntos de entrega (requiere cookie de login)
+get http://localhost:3000/api/puntos-entrega/me
+
+####
+# Lista puntos de entrega por id de usuario/vendedor (publico)
+get http://localhost:3000/api/puntos-entrega/usuario/1
+
+####
+# Crea varios puntos de entrega en una sola request (requiere cookie de login)
+post http://localhost:3000/api/puntos-entrega/bulk
+Content-Type: application/json
+
+{
+  "puntos": [
+    { "lat": 39.4699, "lng": -0.3763, "descripcion": "Punto 1" },
+    { "lat": 39.4702, "lng": -0.3759, "descripcion": "Punto 2" }
+  ]
+}
+
+####
+delete http://localhost:3000/api/usuarios/1
+###
+
+put http://localhost:3000/api/usuarios/7
+Content-Type: application/json
+
+{
+    "nombre":"frela",
+    "nickname":"frankieuu",
+    "email":"frankkkkk__@gmail.com",
+    "contrasena":"root",
+    "tipo":""
+}
+
+
+####
+post http://localhost:3000/api/usuarios
+Content-Type: application/json
+
+{
+    "nombre":"paco",
+    "nickname":"paco.altur",
+    "email":"paco@gmail.com",
+    "contrasena":"root",
+    "tipo":""
+}
+
+
+###
+
+put http://localhost:3000/api/usuarios/4
+Content-Type: application/json
+
+{
+    "nombre":"paco el guapo",
+    "nickname":"paco.altur",
+    "email":"paco@gmail.com",
+    "contrasena":"root",
+    "tipo":""
+}
+
+###
+get http://localhost:3000/api/productos
+
+###
+get http://localhost:3000/api/products?text=pera&category=1
+
+###
+get http://localhost:3000/api/products?location=39.4699,-0.3763&distance=5
+
+###
+POST http://localhost:3000/api/productos
+Content-Type: application/json
+
+{
+  "nombre": "Peras Conferencia",
+  "id_categoria": 1,
+  "tipo": "kg",
+  "stock": 100,
+  "precio": 1.95,
+  "descripcion": "Peras dulces y jugosas",
+  "imagen": "https://ejemplo.com/pera.jpg",
+  "id_vendedor": 1,
+  "duracion_producto": 20
+}
+
+###
+PUT http://localhost:3000/api/productos/1
+Content-Type: application/json
+
+{
+  "nombre": "Peras Conferencia (OFERTA)",
+  "id_categoria": 1,
+  "tipo": "kg",
+  "stock": 50,
+  "precio": 1.50,
+  "descripcion": "Rebajadas por liquidación",
+  "imagen": "https://ejemplo.com/pera_oferta.jpg",
+  "id_vendedor": 1,
+  "duracion_producto": 15
+}
+
+
+###
+DELETE http://localhost:3000/api/productos/4
+
+####
+get http://localhost:3000/api/categorias
+
+####
+# Crea reserva (comprador) - requiere cookie de login
+post http://localhost:3000/api/reservations
+Content-Type: application/json
+
+{
+  "id_producto": 1,
+  "cantidad": 2,
+  "id_punto_entrega": 1,
+  "fecha_entrega": "2026-02-01"
+}
+
+####
+# Lista mis reservas - requiere cookie de login
+get http://localhost:3000/api/reservations
+
+####
+# Detalle reserva - requiere cookie de login
+get http://localhost:3000/api/reservations/1
+
+####
+# Cancelar reserva (comprador) - requiere cookie de login
+put http://localhost:3000/api/reservations/1/cancel
+
+####
+# Cambiar estado (vendedor) - requiere cookie de login
+put http://localhost:3000/api/reservations/1/status
+Content-Type: application/json
+
+{
+  "estado": "aceptada"
+}
+
+####
+# Mensajes por reserva - requiere cookie de login
+get http://localhost:3000/api/reservations/1/messages
+
+####
+# Enviar mensaje - requiere cookie de login
+post http://localhost:3000/api/reservations/1/messages
+Content-Type: application/json
+
+{
+  "mensaje": "Hola, ¿podemos quedar mañana?"
+}
+
+####
+# Crear valoracion - requiere cookie de login
+post http://localhost:3000/api/reservations/1/ratings
+Content-Type: application/json
+
+{
+  "nota_producto": 5,
+  "nota_entrega": 5,
+  "nota_negociacion": 4,
+  "comentario": "Todo perfecto"
+}
+
+####
+# Valoraciones recibidas (publico)
+get http://localhost:3000/api/users/1/ratings
+
+####
+# Valoraciones enviadas (solo propio usuario) - requiere cookie de login
+get http://localhost:3000/api/users/1/ratings/sent
+
+####
+# Notificaciones - requiere cookie de login
+get http://localhost:3000/api/notifications
+
+####
+# Marcar notificacion como leida - requiere cookie de login
+patch http://localhost:3000/api/notifications/1/read
